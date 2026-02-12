@@ -1,0 +1,38 @@
+plugins {
+    id("com.gradleup.shadow") version "8.3.5"
+    id("qupath-conventions")
+}
+
+qupathExtension {
+    name = "qupath-extension-classifier-export"
+    group = "io.github.michaelsnelson"
+    version = "0.1.1-SNAPSHOT"
+    description = "Export project images with pixel classifier overlays rendered at configurable downsample and opacity."
+    automaticModule = "io.github.michaelsnelson.extension.classifierexport"
+}
+
+repositories {
+    mavenLocal()
+    mavenCentral()
+}
+
+dependencies {
+    shadow(libs.bundles.qupath)
+    shadow(libs.bundles.logging)
+    shadow(libs.qupath.fxtras)
+
+    testImplementation(libs.bundles.qupath)
+    testImplementation("org.junit.jupiter:junit-jupiter:5.9.1")
+    testImplementation("org.assertj:assertj-core:3.24.2")
+    testImplementation(libs.bundles.logging)
+    testImplementation(libs.qupath.fxtras)
+}
+
+tasks.withType<JavaCompile> {
+    options.compilerArgs.add("-Xlint:deprecation")
+    options.compilerArgs.add("-Xlint:unchecked")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
